@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1619">
+<title>狮驼岭 · 第九声 · 入岭听泉</title>
+<link rel="icon" href="Seal.png">
+<style>
+*{box-sizing:border-box}
+html,body,canvas{display:block;margin:0;width:100%;height:100%;overflow:hidden;touch-action:none;overscroll-behavior:none}
+body{background:#10191d;color:#fff1d9;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+canvas{outline:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+padding:max(env(safe-area-inset-top),5vh) max(7.4vw,env(safe-area-inset-left));
+background:linear-gradient(90deg,#0d1319ed,rgba(13,17,23,.63) 26%,transparent 64%),linear-gradient(0deg,#0c151be0,transparent 28%),url(quay.jpg) 50% 50%/cover no-repeat;
+opacity:1;transition:opacity .42s;pointer-events:none}
+#load.gone{opacity:0}
+header{margin-bottom:10vh;text-shadow:0 2px 8px #060d12d9}
+.chapter{width:clamp(136px,14vw,211px);display:block;filter:sepia(1) brightness(.886) saturate(2.4)}
+h1{margin:1.6vh 0 2.1vh;display:flex;align-items:center;gap:.84vw}
+h1>img{width:clamp(230px,29vw,448px);display:block;filter:sepia(.67) brightness(.983) drop-shadow(0 3px 4px #14120e88)}
+.seal{background:#8c2d1e;outline:1px solid #e6ad6a;outline-offset:2px;padding:.22em .08em;display:flex}
+.seal img{width:clamp(17px,1.8vw,27px)}
+p{margin:0;font-size:clamp(14px,1.19vw,19px);letter-spacing:.15em;line-height:1.9}
+footer{position:absolute;bottom:max(9vh,env(safe-area-inset-bottom));width:min(71vw,390px);color:#ead9bd;font-size:13px;letter-spacing:.099em;line-height:1.8}
+.track{position:relative;background:#fae2c331;height:2px;margin:12px 0}
+.track i{position:relative;display:block;height:100%;background:#edc888;width:0;transition:width .24s}
+.track i:after{content:"";position:absolute;right:-2px;top:-2px;width:6px;height:6px;transform:rotate(45deg);background:#ffdb9a;box-shadow:0 0 10px #ffc063}
+output{float:right;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:#efc789}
+small{font-size:12px;color:#e6dccc;letter-spacing:.055em;text-shadow:0 1px 4px #000}
+.fail footer{pointer-events:auto}
+button{padding:.32em 1.48em;background:#842b1d;border:1px solid #d8b48a;color:#fff3d3;font:inherit;cursor:pointer}
+@media(max-aspect-ratio:1/1){
+ #load{padding-left:8vw;justify-content:flex-start;background:linear-gradient(170deg,#0b1117ed,#11161e7a 26%,transparent 57%,#071118ed),url(quay.jpg) 50% center/cover}
+ header{margin-top:10vh}h1>img{width:56vw}.seal{margin-left:1.6vw}footer{width:84vw}small{font-size:12px}
+}
+@media(max-height:480px){#load{justify-content:flex-start;padding-top:9vh}header{margin-bottom:0}footer{bottom:6vh}.track{margin:6px 0}h1>img{width:31vw;max-height:17vh;object-fit:contain;object-position:left}.chapter{width:18vw}}
+@media(prefers-reduced-motion:reduce){#load,.track i{transition:none}}
+#plate{margin:auto;padding:0;color:#eee3cb;background:#131919;border:1px solid #a28c664f;width:min(92vw,1350px,146vh);max-height:96vh;box-shadow:0 16px 70px #0009}
+#plate::backdrop{background:#080e10dc}
+#plate img{display:block;width:100%;max-height:calc(94vh - 86px);object-fit:contain;background:#0b1011;touch-action:manipulation}
+#plate .caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px clamp(12px,2vw,24px)}
+#plate strong{font:500 19px/1.4 "Songti SC",serif;letter-spacing:.12em}
+#plate span{margin-left:14px;color:#bdaf98;font:13px/1.5 system-ui;white-space:nowrap}
+#plate a,#plate button{display:inline-block;background:transparent;color:#ecdfc4;border:1px solid #e9cc8a55;padding:10px 19px;margin:0 0 0 8px;letter-spacing:.06em;text-decoration:none;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.15;white-space:nowrap}
+#plate a{background:#e9c381;color:#1b211f}
+#plate button:hover,#plate button:focus-visible{border-color:#e9c381}
+#plate a:hover,#plate a:focus-visible{background:#f9d99c}
+@media(max-width:630px){
+  #plate .caption{gap:4px;padding:10px}
+  #plate span{display:block;margin:3px 0 0;font-size:11px}
+  #plate strong{font-size:15px}
+  #plate a,#plate button{font-size:13px;padding:10px 9px;margin-left:3px}
+}
+</style>
+</head>
+<body>
+<canvas tabindex="0" id="river" aria-label="初见狮驼岭。方向键移动，拖动环顾，空格跳跃。E 沿路行走或互动，V 游山，游山中按空格驻足，F 换角度，P 留影，G 切换画质，Tab 切换到禾川渡口，M 开关配乐。"></canvas>
+<main id="load">
+<header>
+<img class="chapter" src="Chapter.png" alt="第九声 · 远山">
+<h1><img src="Title.png" alt="初见狮驼岭"><span class="seal" aria-hidden="true"><img src="Seal.png" alt=""></span></h1>
+<p>松下岔路，左听瀑，右入洞。<br>八盏引灯之后，在钟下等一声回音。</p>
+</header>
+<footer>
+<output>0%</output><span role="status">正在入山</span>
+<div class="track" role="progressbar" aria-label="加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+<small>拖动环顾　E 循路与互动　V 游山　Tab 到渡口</small>
+<button hidden type="button">重新进入</button>
+</footer>
+</main>
+<dialog id="plate" aria-label="留影预览">
+  <img alt="当前机位的游戏留影">
+  <div class="caption">
+    <div><strong></strong><span></span></div>
+    <div><button type="button" autofocus>返回取景</button><a download>保存原图</a></div>
+  </div>
+</dialog>
+<script>
+const canvas=document.querySelector("canvas"),screenLoad=document.querySelector("main"),
+      note=document.querySelector("[role=status]"),line=document.querySelector("i"),
+      percent=document.querySelector("output"),hint=document.querySelector("small"),
+      reload=document.querySelector("button"),progress=document.querySelector(".track");
+const plate=document.getElementById("plate"),save=plate.querySelector("a"),preview=plate.querySelector("img");
+let pictureURL="";
+function clearPicture(){
+  preview.removeAttribute("src");
+  save.removeAttribute("href");
+  if(pictureURL)URL.revokeObjectURL(pictureURL);
+  pictureURL="";
+}
+window.previewHechuanPhoto=(blob,name,scene,width,height)=>{
+  clearPicture();
+  pictureURL=URL.createObjectURL(blob);
+  preview.src=save.href=pictureURL;
+  save.download=name;
+  plate.querySelector("strong").textContent=scene;
+  plate.querySelector("span").textContent=width+" × "+height+"　PNG";
+  plate.showModal();
+};
+plate.querySelector("button").onclick=()=>plate.close();
+plate.addEventListener("close",()=>{clearPicture();canvas.focus({preventScroll:true})});
+window.addEventListener("pagehide",()=>{if(plate.open)plate.close()});
+if(matchMedia("(pointer:coarse)").matches)hint.textContent="左手行走　右手环顾　轻触右下角互动";
+let failed=false;
+reload.onclick=()=>location.reload();
+function fail(err){
+  if(failed)return;
+  failed=true; console.error(err);
+  screenLoad.className="fail";screenLoad.hidden=false;screenLoad.style.display="flex";
+  note.textContent=location.protocol==="file:"?"请双击「启动网页版.command」进入游戏。":"加载未完成，请确认本机服务正在运行，浏览器已开启图形加速。";
+  percent.textContent="";hint.hidden=true;progress.hidden=true;reload.hidden=location.protocol==="file:";
+}
+const build="Build/";
+const cfg={
+  dataUrl:build+"{{{ DATA_FILENAME }}}",frameworkUrl:build+"{{{ FRAMEWORK_FILENAME }}}",
+  codeUrl:build+"{{{ CODE_FILENAME }}}",streamingAssetsUrl:"StreamingAssets",
+  companyName:"Hechuan",productName:"Hechuan",productVersion:"0.5.0",
+  devicePixelRatio:Math.min(1.45,window.devicePixelRatio||1,Math.max(.69,Math.sqrt(1800000/(innerWidth*innerHeight)))),
+  showBanner:(msg,kind)=>{if(kind==="error")fail(msg);else console.warn(msg)}
+};
+function setProgress(p){
+  if(failed)return;
+  const n=Math.floor(Math.min(1,Math.max(0,p))*100);
+  line.style.width=n+"%";percent.textContent=n+"%";progress.setAttribute("aria-valuenow",n);
+  const s=n>=99?"正在布置灯火":n>88?"正在铺设山路":"正在入山";
+  if(note.textContent!==s)note.textContent=s;
+}
+const src=document.createElement("script");src.src=build+"{{{ LOADER_FILENAME }}}";
+src.onerror=fail;
+src.onload=()=>createUnityInstance(canvas,cfg,setProgress).then(()=>{
+  if(failed)return;
+  setProgress(1);canvas.focus({preventScroll:true});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(failed)return;
+    screenLoad.className="gone";setTimeout(()=>{if(!failed)screenLoad.style.display="none"},480);
+  }));
+}).catch(fail);
+canvas.oncontextmenu=e=>e.preventDefault();
+canvas.addEventListener("pointerdown",()=>canvas.focus({preventScroll:true}));
+canvas.addEventListener("keydown",e=>{if(e.key==="Tab")e.preventDefault()});
+if(location.protocol==="file:")fail("请从本地服务器打开游戏。");
+else document.body.appendChild(src);
+</script>
+</body>
+</html>
